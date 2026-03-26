@@ -61,8 +61,8 @@ def estadoEspaco(linha, indice):
         indice += 1
     return indice
 
-def parseExpressao(linha, _tokens_):
-    _tokens_.clear()
+def parseExpressao(linha, tokens):
+    tokens.clear()
     i = 0
     tamanho = len(linha)
 
@@ -73,39 +73,20 @@ def parseExpressao(linha, _tokens_):
             i = estadoEspaco(linha, i)
         elif char.isdigit():
             token, i = estadoNumero(linha, i)
-            _tokens_.append(token)
+            tokens.append(token)
         elif char == '/' and i + 1 < tamanho and linha[i + 1] == '/':
             token, i = estadoOperador(linha, i)
-            _tokens_.append(token)
+            tokens.append(token)
         elif char in "+-*/%^":
             token, i = estadoOperador(linha, i)
-            _tokens_.append(token)
+            tokens.append(token)
         elif char in "()":
             token, i = estadoParenteses(linha, i)
-            _tokens_.append(token)
+            tokens.append(token)
         elif char.isupper():
             token, i = estadoComando(linha, i)
-            _tokens_.append(token)
+            tokens.append(token)
         elif char.islower():
             raise ValueError(f"Erro Léxico: Letra minúscula encontrada.")
         else:
             raise ValueError(f"Erro Léxico: Caractere desconhecido encontrado.")
-
-def processar_arquivo(nome_arquivo):
-    with open(nome_arquivo, 'r', encoding='utf-8') as arquivo:
-        lista_de_tokens = []
-
-        for numero_linha, linha in enumerate(arquivo, 1):
-            linha_limpa = linha.strip()
-            if not linha_limpa:
-                continue
-
-            print(f"Analisando Linha {numero_linha}: {linha_limpa}")
-            try:
-                parseExpressao(linha_limpa, lista_de_tokens)
-                print(f"Tokens extraídos: {lista_de_tokens}\n")
-            except ValueError as erro:
-                print(f"{erro}\n")
-
-if __name__ == "__main__":
-    processar_arquivo(sys.argv[1])
