@@ -1,5 +1,7 @@
 import struct
 
+DISPLAY_ADDR = "0xFF200020"
+
 def converterDouble(valorStr):
     valor       = float(valorStr)
     pacoteDados = struct.pack('<d', valor)
@@ -21,6 +23,48 @@ def lerArquivo(nomeArquivo, linhasExpressoes):
         return True
     except FileNotFoundError:
         raise FileNotFoundError(f"Erro: Arquivo '{nomeArquivo}' não encontrado.")
+
+def gerar_display_output(linhasAssembly, registrador_resultado):
+    linhasAssembly.append(f"    ldr r0, =cst_0d5")
+    linhasAssembly.append("    vldr d31, [r0]")
+    linhasAssembly.append(f"    vadd.f64 d0, {registrador_resultado}, d31")
+    linhasAssembly.append("    vcvt.s32.f64 s0, d0")
+    linhasAssembly.append("    vmov r2, s0")
+    linhasAssembly.append("    mov r0, r2")
+    linhasAssembly.append("    mov r7, #0")
+    linhasAssembly.append("dig_1000_loop:")
+    linhasAssembly.append("    cmp r0, #1000")
+    linhasAssembly.append("    subge r0, r0, #1000")
+    linhasAssembly.append("    addge r7, r7, #1")
+    linhasAssembly.append("    bge dig_1000_loop")
+    linhasAssembly.append("    mov r8, #0")
+    linhasAssembly.append("dig_100_loop:")
+    linhasAssembly.append("    cmp r0, #100")
+    linhasAssembly.append("    subge r0, r0, #100")
+    linhasAssembly.append("    addge r8, r8, #1")
+    linhasAssembly.append("    bge dig_100_loop")
+    linhasAssembly.append("    mov r9, #0")
+    linhasAssembly.append("dig_10_loop:")
+    linhasAssembly.append("    cmp r0, #10")
+    linhasAssembly.append("    subge r0, r0, #10")
+    linhasAssembly.append("    addge r9, r9, #1")
+    linhasAssembly.append("    bge dig_10_loop")
+    linhasAssembly.append("    mov r10, r0")
+    linhasAssembly.append("    ldr r3, =seg7_tabela")
+    linhasAssembly.append("    ldrb r7, [r3, r7]")
+    linhasAssembly.append("    ldrb r8, [r3, r8]")
+    linhasAssembly.append("    ldrb r9, [r3, r9]")
+    linhasAssembly.append("    ldrb r10, [r3, r10]")
+    linhasAssembly.append("    mov r6, #0")
+    linhasAssembly.append("    orr r6, r6, r7, lsl #24")
+    linhasAssembly.append("    orr r6, r6, r8, lsl #16")
+    linhasAssembly.append("    orr r6, r6, r9, lsl #8")
+    linhasAssembly.append("    orr r6, r6, r10")
+    linhasAssembly.append(f"    ldr r1, ={DISPLAY_ADDR}")
+    linhasAssembly.append("    str r6, [r1]")
+    linhasAssembly.append("")
+
+
 
 def gerarAssembly(listaTokens, codigoAssembly):
     codigoAssembly.clear()
@@ -206,7 +250,12 @@ def gerarAssembly(listaTokens, codigoAssembly):
         registradorResultado = processarTokens(tokensExpressao, indiceExpressao)
         if registradorResultado:
             salvarResultado(indiceExpressao, registradorResultado)
+            ultimo_resultado = registradorResultado
 
+    adicionarLinha("")
+    if len(listaTokens) > 0:
+        gerar_display_output(linhasAssembly, ultimo_resultado)
+    
     adicionarLinha("")
     adicionarLinha("    vpop {d8-d15}")
     adicionarLinha("    pop {r4, r5, r6, r7, lr}")
@@ -219,6 +268,11 @@ def gerarAssembly(listaTokens, codigoAssembly):
         registradorInf, registradorSup = converterDouble(valorString)
         secaoDados.append(f"{const}:")
         secaoDados.append(f"    .word 0x{registradorInf:08X}, 0x{registradorSup:08X}")
+    registradorInf, registradorSup = converterDouble("0.5")
+    secaoDados.append("cst_0d5:")
+    secaoDados.append(f"    .word 0x{registradorInf:08X}, 0x{registradorSup:08X}")
+    secaoDados.append("seg7_tabela:")
+    secaoDados.append("    .byte 0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F")
     secaoDados.append("")
 
     secaoBss = [".section .bss", ".align 3", f"varsMemoria: .space {max(contador.slots * 8, 8)}", ""]
