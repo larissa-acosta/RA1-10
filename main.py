@@ -1,3 +1,10 @@
+# Instituição: Pontifícia Universidade Católica do Paraná
+# Disciplina: Construção de Interpretadores
+# Professor: Frank Coelho de Alcantara
+# Alunos: 
+# - Ayumi Sato Brizola (ayumisatob)
+# - Larissa Cristina Alves da Costa (larissa-acosta)
+
 import sys
 import json
 from parseExpressao import parseExpressao
