@@ -3,7 +3,7 @@ import struct
 DISPLAY_ADDR = "0xFF200020"
 
 def converterDouble(valorStr):
-    valor       = float(valorStr)
+    valor = float(valorStr)
     pacoteDados = struct.pack('<d', valor)
     registradorInf = struct.unpack('<I', pacoteDados[0:4])[0]
     registradorSup  = struct.unpack('<I', pacoteDados[4:8])[0]

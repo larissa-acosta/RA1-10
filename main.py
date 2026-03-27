@@ -63,14 +63,15 @@ def main():
                 print(f"  [{i}/{len(lista_tokens)}] ERRO: {e}")
                 resultados.append(None)
 
-        print("\n[INFO] Salvando tokens em tokens.json...")
-        with open("tokens.json", "w", encoding="utf-8") as f_tokens:
-            json.dump(lista_tokens, f_tokens, indent=4)
+        print("\n[INFO] Salvando tokens")
+        with open("tokens.txt", "w", encoding="utf-8") as f_tokens:
+            for tokens in lista_tokens:
+                f_tokens.write(' '.join(str(t) for t in tokens) + "\n")
 
         print("[INFO] Exibindo resultados dos testes...")
         exibirResultados([r for r in resultados if r is not None])
 
-        print("[INFO] Gerando código Assembly ARMv7...")
+        print("[INFO] Gerando código Assembly ARMv7")
         codigo_assembly = []
         gerarAssembly(lista_tokens, codigo_assembly)
         
