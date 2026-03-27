@@ -6,15 +6,7 @@ from gerarAssembly import lerArquivo, gerarAssembly
 
 
 def exibirResultados(resultados):
-    """
-    Exibe os resultados das expressões com formato claro.
-    
-    Args:
-        resultados (list): Lista de resultados (float) das expressões processadas.
-    """
-    print("\n" + "="*60)
-    print("RESULTADOS DAS EXPRESSÕES (Testes em Python)")
-    print("="*60)
+    print("Resultados das Expressões:")
     
     if not resultados:
         print("Nenhum resultado para exibir.")
@@ -26,7 +18,6 @@ def exibirResultados(resultados):
         else:
             print(f"  Expressão {i:2d}: {resultado}")
     
-    print("="*60)
     print("[INFO] Estes resultados foram calculados em Python para VALIDAÇÃO.")
     print("[INFO] O resultado FINAL deve ser obtido do Cpulator-ARMv7 DE1-SoC")
     print("[INFO] executando o código Assembly gerado.\n")

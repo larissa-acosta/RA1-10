@@ -20,6 +20,8 @@ cst_50d5_8:
     .word 0x00000000, 0x40494000
 cst_0d5:
     .word 0x00000000, 0x3FE00000
+cst_0d0:
+    .word 0x00000000, 0x00000000
 seg7_tabela:
     .byte 0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F
 
@@ -30,8 +32,6 @@ varsMemoria: .space 88
 .section .text
 .global _start
 _start:
-    push {r4, r5, r6, r7, lr}
-    vpush {d8-d15}
 
     ldr r0, =cst_10d5_0
     vldr d0, [r0]
@@ -85,15 +85,18 @@ _start:
     vldr d19, [r0]
     ldr r0, =cst_3d0_3
     vldr d20, [r0]
-    vmov d21, d19
+    ldr r0, =cst_0d0
+    vldr d31, [r0]
+    vadd.f64 d21, d19, d31
     vcvt.s32.f64 s0, d20
     vmov r4, s0
-    subs r4, r4, #1
-pow_loop_0:
+    cmp r4, #1
     ble pow_end_1
+    sub r4, r4, #1
+pow_loop_0:
     vmul.f64 d21, d21, d19
     subs r4, r4, #1
-    b pow_loop_0
+    bgt pow_loop_0
 pow_end_1:
     ldr r0, =varsMemoria
     vstr d21, [r0, #48]
@@ -122,26 +125,36 @@ pow_end_1:
     vldr d31, [r0]
     vadd.f64 d0, d28, d31
     vcvt.s32.f64 s0, d0
-    vmov r2, s0
-    mov r0, r2
+    vmov r0, s0
+    cmp r0, #0
+    movlt r0, #0
+    mov r5, #0x270F
+    cmp r0, r5
+    movgt r0, r5
     mov r7, #0
 dig_1000_loop:
     cmp r0, #1000
-    subge r0, r0, #1000
-    addge r7, r7, #1
-    bge dig_1000_loop
+    blt dig_1000_fim
+    sub r0, r0, #1000
+    add r7, r7, #1
+    b dig_1000_loop
+dig_1000_fim:
     mov r8, #0
 dig_100_loop:
     cmp r0, #100
-    subge r0, r0, #100
-    addge r8, r8, #1
-    bge dig_100_loop
+    blt dig_100_fim
+    sub r0, r0, #100
+    add r8, r8, #1
+    b dig_100_loop
+dig_100_fim:
     mov r9, #0
 dig_10_loop:
     cmp r0, #10
-    subge r0, r0, #10
-    addge r9, r9, #1
-    bge dig_10_loop
+    blt dig_10_fim
+    sub r0, r0, #10
+    add r9, r9, #1
+    b dig_10_loop
+dig_10_fim:
     mov r10, r0
     ldr r3, =seg7_tabela
     ldrb r7, [r3, r7]
@@ -157,8 +170,5 @@ dig_10_loop:
     str r6, [r1]
 
 
-    vpop {d8-d15}
-    pop {r4, r5, r6, r7, lr}
-    mov r0, #0
-    mov r7, #1
-    svc #0
+fim_programa:
+    b fim_programa

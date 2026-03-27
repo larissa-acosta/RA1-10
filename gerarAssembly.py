@@ -25,45 +25,61 @@ def lerArquivo(nomeArquivo, linhasExpressoes):
         raise FileNotFoundError(f"Erro: Arquivo '{nomeArquivo}' não encontrado.")
 
 def gerar_display_output(linhasAssembly, registrador_resultado):
-    linhasAssembly.append(f"    ldr r0, =cst_0d5")
-    linhasAssembly.append("    vldr d31, [r0]")
-    linhasAssembly.append(f"    vadd.f64 d0, {registrador_resultado}, d31")
-    linhasAssembly.append("    vcvt.s32.f64 s0, d0")
-    linhasAssembly.append("    vmov r2, s0")
-    linhasAssembly.append("    mov r0, r2")
-    linhasAssembly.append("    mov r7, #0")
-    linhasAssembly.append("dig_1000_loop:")
-    linhasAssembly.append("    cmp r0, #1000")
-    linhasAssembly.append("    subge r0, r0, #1000")
-    linhasAssembly.append("    addge r7, r7, #1")
-    linhasAssembly.append("    bge dig_1000_loop")
-    linhasAssembly.append("    mov r8, #0")
-    linhasAssembly.append("dig_100_loop:")
-    linhasAssembly.append("    cmp r0, #100")
-    linhasAssembly.append("    subge r0, r0, #100")
-    linhasAssembly.append("    addge r8, r8, #1")
-    linhasAssembly.append("    bge dig_100_loop")
-    linhasAssembly.append("    mov r9, #0")
-    linhasAssembly.append("dig_10_loop:")
-    linhasAssembly.append("    cmp r0, #10")
-    linhasAssembly.append("    subge r0, r0, #10")
-    linhasAssembly.append("    addge r9, r9, #1")
-    linhasAssembly.append("    bge dig_10_loop")
-    linhasAssembly.append("    mov r10, r0")
-    linhasAssembly.append("    ldr r3, =seg7_tabela")
-    linhasAssembly.append("    ldrb r7, [r3, r7]")
-    linhasAssembly.append("    ldrb r8, [r3, r8]")
-    linhasAssembly.append("    ldrb r9, [r3, r9]")
-    linhasAssembly.append("    ldrb r10, [r3, r10]")
-    linhasAssembly.append("    mov r6, #0")
-    linhasAssembly.append("    orr r6, r6, r7, lsl #24")
-    linhasAssembly.append("    orr r6, r6, r8, lsl #16")
-    linhasAssembly.append("    orr r6, r6, r9, lsl #8")
-    linhasAssembly.append("    orr r6, r6, r10")
-    linhasAssembly.append(f"    ldr r1, ={DISPLAY_ADDR}")
-    linhasAssembly.append("    str r6, [r1]")
-    linhasAssembly.append("")
 
+    linhasAssembly.append(f"    ldr r0, =cst_0d5")
+    linhasAssembly.append(f"    vldr d31, [r0]")
+    linhasAssembly.append(f"    vadd.f64 d0, {registrador_resultado}, d31")
+    linhasAssembly.append( "    vcvt.s32.f64 s0, d0")
+    linhasAssembly.append( "    vmov r0, s0")
+
+    linhasAssembly.append( "    cmp r0, #0")
+    linhasAssembly.append( "    movlt r0, #0")
+
+    linhasAssembly.append( "    mov r5, #0x270F")
+    linhasAssembly.append( "    cmp r0, r5")
+    linhasAssembly.append( "    movgt r0, r5")
+
+    linhasAssembly.append( "    mov r7, #0")
+    linhasAssembly.append( "dig_1000_loop:")
+    linhasAssembly.append( "    cmp r0, #1000")
+    linhasAssembly.append( "    blt dig_1000_fim")
+    linhasAssembly.append( "    sub r0, r0, #1000")
+    linhasAssembly.append( "    add r7, r7, #1")
+    linhasAssembly.append( "    b dig_1000_loop")
+    linhasAssembly.append( "dig_1000_fim:")
+
+    linhasAssembly.append( "    mov r8, #0")
+    linhasAssembly.append( "dig_100_loop:")
+    linhasAssembly.append( "    cmp r0, #100")
+    linhasAssembly.append( "    blt dig_100_fim")
+    linhasAssembly.append( "    sub r0, r0, #100")
+    linhasAssembly.append( "    add r8, r8, #1")
+    linhasAssembly.append( "    b dig_100_loop")
+    linhasAssembly.append( "dig_100_fim:")
+
+    linhasAssembly.append( "    mov r9, #0")
+    linhasAssembly.append( "dig_10_loop:")
+    linhasAssembly.append( "    cmp r0, #10")
+    linhasAssembly.append( "    blt dig_10_fim")
+    linhasAssembly.append( "    sub r0, r0, #10")
+    linhasAssembly.append( "    add r9, r9, #1")
+    linhasAssembly.append( "    b dig_10_loop")
+    linhasAssembly.append( "dig_10_fim:")
+    linhasAssembly.append( "    mov r10, r0")
+
+    linhasAssembly.append( "    ldr r3, =seg7_tabela")
+    linhasAssembly.append( "    ldrb r7, [r3, r7]")
+    linhasAssembly.append( "    ldrb r8, [r3, r8]")
+    linhasAssembly.append( "    ldrb r9, [r3, r9]")
+    linhasAssembly.append( "    ldrb r10, [r3, r10]")
+    linhasAssembly.append( "    mov r6, #0")
+    linhasAssembly.append( "    orr r6, r6, r7, lsl #24")
+    linhasAssembly.append( "    orr r6, r6, r8, lsl #16")
+    linhasAssembly.append( "    orr r6, r6, r9, lsl #8")
+    linhasAssembly.append( "    orr r6, r6, r10")
+    linhasAssembly.append(f"    ldr r1, ={DISPLAY_ADDR}")
+    linhasAssembly.append( "    str r6, [r1]")
+    linhasAssembly.append("")
 
 
 def gerarAssembly(listaTokens, codigoAssembly):
@@ -75,7 +91,7 @@ def gerarAssembly(listaTokens, codigoAssembly):
             self.rotulos = 0
             self.reg = 0
             self.slots = 0
-        
+
         def proxReg(self):
             reg = self.reg % 32
             self.reg += 1
@@ -84,7 +100,7 @@ def gerarAssembly(listaTokens, codigoAssembly):
     contador = Contador()
     constNum = {}
     mapVar = {}
-    
+
     def registrarConstante(valorStr):
         if valorStr not in constNum:
             constNum[valorStr] = f"cst_{sanitizar(valorStr)}_{contador.const}"
@@ -159,7 +175,7 @@ def gerarAssembly(listaTokens, codigoAssembly):
             '*': f"    vmul.f64 {regRes}, {regA}, {regB}",
             '/': f"    vdiv.f64 {regRes}, {regA}, {regB}",
         }
-        
+
         if operador in mapa_op:
             adicionarLinha(mapa_op[operador])
         elif operador == '//':
@@ -175,16 +191,22 @@ def gerarAssembly(listaTokens, codigoAssembly):
             adicionarLinha(f"    vsub.f64 {regRes}, {regA}, {regTemp}")
         elif operador == '^':
             rotuloLoop = gerarRotulo("pow_loop")
-            rotuloFim = gerarRotulo("pow_end")
-            adicionarLinha(f"    vmov {regRes}, {regA}")
+            rotuloFim  = gerarRotulo("pow_end")
+
+            adicionarLinha(f"    ldr r0, =cst_0d0")
+            adicionarLinha(f"    vldr d31, [r0]")
+            adicionarLinha(f"    vadd.f64 {regRes}, {regA}, d31")
+
             adicionarLinha(f"    vcvt.s32.f64 s0, {regB}")
             adicionarLinha(f"    vmov r4, s0")
-            adicionarLinha(f"    subs r4, r4, #1")
-            adicionarLinha(f"{rotuloLoop}:")
+
+            adicionarLinha(f"    cmp r4, #1")
             adicionarLinha(f"    ble {rotuloFim}")
+            adicionarLinha(f"    sub r4, r4, #1")
+            adicionarLinha(f"{rotuloLoop}:")
             adicionarLinha(f"    vmul.f64 {regRes}, {regRes}, {regA}")
             adicionarLinha(f"    subs r4, r4, #1")
-            adicionarLinha(f"    b {rotuloLoop}")
+            adicionarLinha(f"    bgt {rotuloLoop}")
             adicionarLinha(f"{rotuloFim}:")
         else:
             raise ValueError(f"Operador desconhecido: {operador}")
@@ -239,13 +261,16 @@ def gerarAssembly(listaTokens, codigoAssembly):
 
         return pilhaPrincipal[0]
 
+
     adicionarLinha(".section .text")
     adicionarLinha(".global _start")
     adicionarLinha("_start:")
-    adicionarLinha("    push {r4, r5, r6, r7, lr}")
-    adicionarLinha("    vpush {d8-d15}")
+
+
+
     adicionarLinha("")
 
+    ultimo_resultado = None
     for indiceExpressao, tokensExpressao in enumerate(listaTokens):
         registradorResultado = processarTokens(tokensExpressao, indiceExpressao)
         if registradorResultado:
@@ -253,29 +278,41 @@ def gerarAssembly(listaTokens, codigoAssembly):
             ultimo_resultado = registradorResultado
 
     adicionarLinha("")
-    if len(listaTokens) > 0:
+    if ultimo_resultado is not None:
         gerar_display_output(linhasAssembly, ultimo_resultado)
-    
+
     adicionarLinha("")
-    adicionarLinha("    vpop {d8-d15}")
-    adicionarLinha("    pop {r4, r5, r6, r7, lr}")
-    adicionarLinha("    mov r0, #0")
-    adicionarLinha("    mov r7, #1")
-    adicionarLinha("    svc #0")
+    adicionarLinha("fim_programa:")
+    adicionarLinha("    b fim_programa")
+
 
     secaoDados = [".section .data", ".align 3"]
     for valorString, const in constNum.items():
         registradorInf, registradorSup = converterDouble(valorString)
         secaoDados.append(f"{const}:")
         secaoDados.append(f"    .word 0x{registradorInf:08X}, 0x{registradorSup:08X}")
+
+
     registradorInf, registradorSup = converterDouble("0.5")
     secaoDados.append("cst_0d5:")
     secaoDados.append(f"    .word 0x{registradorInf:08X}, 0x{registradorSup:08X}")
+
+
+    registradorInf, registradorSup = converterDouble("0.0")
+    secaoDados.append("cst_0d0:")
+    secaoDados.append(f"    .word 0x{registradorInf:08X}, 0x{registradorSup:08X}")
+
     secaoDados.append("seg7_tabela:")
     secaoDados.append("    .byte 0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F")
     secaoDados.append("")
 
-    secaoBss = [".section .bss", ".align 3", f"varsMemoria: .space {max(contador.slots * 8, 8)}", ""]
+
+    secaoBss = [
+        ".section .bss",
+        ".align 3",
+        f"varsMemoria: .space {max(contador.slots * 8, 8)}",
+        ""
+    ]
 
     codigoAssembly.extend(secaoDados)
     codigoAssembly.extend(secaoBss)
