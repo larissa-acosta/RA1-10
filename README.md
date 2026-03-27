@@ -1,8 +1,15 @@
-# RA1-10 - Compilador RPN → Assembly ARMv7
+# RA1-10 - Compilador RPN -> Assembly ARMv7
 
 Compilador que transforma expressões em Notação Polonesa Reversa (RPN) em código Assembly para Cpulator-ARMv7 DE1-SoC.
 
-## 🚀 Como Rodar
+Instituição: Pontifícia Universidade Católica do Paraná
+Disciplina: Construção de Interpretadores
+Professor: Frank Coelho de Alcantara
+Alunos: 
+- Ayumi Sato Brizola (ayumisatob)
+- Larissa Cristina Alves da Costa (larissa-acosta)
+
+## Como Rodar
 
 ### Pré-requisitos
 
@@ -29,7 +36,7 @@ O programa gera:
 - `tokens.json` - Tokens em formato JSON
 - Exibição de resultados no console
 
-## 📋 Formato de Entrada (RPN)
+## Formato de Entrada (RPN)
 
 As expressões devem estar em Notação Polonesa Reversa, uma por linha:
 
@@ -43,7 +50,7 @@ As expressões devem estar em Notação Polonesa Reversa, uma por linha:
 ( 2.0 3.0 ^ )           # Potênciação
 ```
 
-## 🧪 Testes
+## Testes
 
 Execute os testes fornecidos:
 
@@ -53,7 +60,7 @@ python main.py teste2.txt
 python main.py teste3.txt
 ```
 
-## 💻 Executar Assembly no Cpulator
+## Executar Assembly no Cpulator
 
 1. Abrir **Cpulator-ARVv7 DE1-SoC v16.1**
 2. Carregar o arquivo `assembly.s`
