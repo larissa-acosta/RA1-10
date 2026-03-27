@@ -3,8 +3,11 @@
 Compilador que transforma expressões em Notação Polonesa Reversa (RPN) em código Assembly para Cpulator-ARMv7 DE1-SoC.
 
 Instituição: Pontifícia Universidade Católica do Paraná
+
 Disciplina: Construção de Interpretadores
+
 Professor: Frank Coelho de Alcantara
+
 Alunos: 
 - Ayumi Sato Brizola (ayumisatob)
 - Larissa Cristina Alves da Costa (larissa-acosta)
